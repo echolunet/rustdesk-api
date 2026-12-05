@@ -7,4 +7,6 @@ nginx/ssl/
 *.db-shm
 dist/
 README.md
+README_CN.md
+docs/
 scripts/

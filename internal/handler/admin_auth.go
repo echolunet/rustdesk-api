@@ -206,6 +206,7 @@ func (h *AdminAuthHandler) SetupMy2FA(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to initialize 2FA setup"})
 		return
 	}
+	h.authSvc.InvalidateUserCache(user.ID)
 	c.JSON(http.StatusOK, gin.H{
 		"secret":      secret,
 		"otpauth_uri": uri,
